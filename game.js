@@ -349,7 +349,7 @@ scene.add(head);
 /* ---------- game state ---------- */
 let state = 'menu', score = 0, level = 0, lives = 3, caught = 0, best = 0, viewMode = 0;
 let snake, prey = [], rocks = [], parts = [];
-let R = 42, timeLeft = 0, hiss = 4, stamina = 1, sprinting = false, strike = 0, startAt = 0, turnNow = 0, roll = 0, flashRed = 0;
+let R = 42, timeLeft = 0, hiss = 4, stamina = 1, sprinting = false, strike = 0, turnNow = 0, roll = 0, flashRed = 0;
 let t = 0, last = 0, safe = 0, bannerTime = 0, muted = false, audio, chirp = 0, shake = 0;
 const held = {l:false, r:false, f:false}, touches = new Map();
 try { best = +localStorage.getItem('jungleBest') || 0; } catch (e) {}
@@ -451,7 +451,7 @@ function startLevel() {
   ambient(); hud();
   banner('Level ' + (level + 1) + ': ' + L().name + ' · catch ' + stage().need + (timeLeft ? ' in ' + timeLeft + 's' : '') + (hunters.length ? ' · mongoose hunting!' : ''));
 }
-function newGame() { score = 0; level = startAt; lives = 3; stamina = 1; snake = null; startLevel(); }
+function newGame() { score = 0; level = 0; lives = 3; stamina = 1; snake = null; startLevel(); }
 function hud() {
   $('score').textContent = 'Score ' + score;
   $('level').textContent = 'Level ' + (level + 1) + ' · ' + caught + '/' + stage().need + (timeLeft ? ' · ⏱' + Math.ceil(timeLeft) : '');
@@ -871,8 +871,6 @@ $('sprint').addEventListener('pointerdown', e => { e.preventDefault(); held.f = 
 ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => held.f = false));
 let musicOn = true;
 $('music').onclick = e => { musicOn = !musicOn; Snd.music(musicOn); e.currentTarget.style.opacity = musicOn ? 1 : .4; e.currentTarget.blur(); };
-LEVELS.forEach((l, i) => $('start').add(new Option('Level ' + (i + 1) + ' · ' + l.name, i)));
-$('start').onchange = e => { startAt = +e.target.value; level = startAt; newShape(); theme(); buildForest(20); buildExtras(); buildRing(); resetSnake(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') togglePause(); });
 addEventListener('resize', resize);
 
